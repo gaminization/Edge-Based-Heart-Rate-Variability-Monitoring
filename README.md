@@ -1,7 +1,5 @@
 <div align="center">
 
-![Edge-Based HRV & Stress Monitoring Banner](docs/assets/banner.png)
-
 # 🫀 Edge-Based Heart Rate Variability & Stress Monitoring
 
 ### *Real-Time Autonomous Physiological Analytics & Autonomic Stress Classification on Embedded Microcontrollers*
@@ -21,10 +19,10 @@
 ## 📌 Table of Contents
 - [Executive Overview](#-executive-overview)
 - [Key Features](#-key-features)
-- [Hardware & Wiring Diagram](#-hardware--wiring-diagram)
+- [Hardware Schematic & Pinout](#-hardware-schematic--pinout)
 - [Algorithmic Signal Processing Pipeline](#-algorithmic-signal-processing-pipeline)
 - [Mathematical Foundation](#-mathematical-foundation)
-- [OLED Display Interface](#-oled-display-interface)
+- [OLED Display Interface Layout](#-oled-display-interface-layout)
 - [Quick Start Guide](#-quick-start-guide)
 - [Serial Telemetry Output](#-serial-telemetry-output)
 - [Repository Architecture](#-repository-architecture)
@@ -62,11 +60,38 @@ By capturing raw Photoplethysmogram (PPG) infrared optical signals using the **M
 
 ---
 
-## 🔌 Hardware & Wiring Diagram
+## 🔌 Hardware Schematic & Pinout
 
-The system operates over standard I2C buses ($400\,\text{kHz}$ fast mode).
+The system connects all peripheral IC modules via a shared I2C bus operating at $400\,\text{kHz}$ fast mode.
 
-![Hardware Setup Overview](docs/assets/hardware_setup.png)
+![Electrical Circuit Schematic Diagram](docs/assets/schematic_diagram.png)
+
+### ⚡ Circuit Wiring Schematic
+
+```
+                      +-------------------+
+                      |   ESP32 / MCU     |
+                      |                   |
+                      |        3V3 -------+--------+-----------+
+                      |        GND -------+----+---|-------+   |
+                      |                   |    |   |       |   |
+                      |     GPIO21 (SDA) -+----+---|--[R1]-+   | (4.7k Pull-up)
+                      |     GPIO22 (SCL) -+----+---|--[R2]-+   | (4.7k Pull-up)
+                      +-------------------+    |   |       |   |
+                                               |   |       |   |
+                         +---------------------+   |       |   |
+                         |                         |       |   |
+                         |  +----------------------+       |   |
+                         |  |                              |   |
+            +------------v--v---------+         +----------v---v----------+
+            | MAX30102 Optical Sensor |         | SSD1306 OLED (128x64)   |
+            |                         |         |                         |
+            |  [1] VCC  <-------------|---------|-------- [1] VCC         |
+            |  [2] GND  <-------------|---------|-------- [2] GND         |
+            |  [3] SDA  <-------------+---------|-------- [3] SDA         |
+            |  [4] SCL  <-----------------------+-------- [4] SCL         |
+            +-------------------------+         +-------------------------+
+```
 
 ### 📌 Pin Mapping Matrix
 
@@ -79,7 +104,7 @@ The system operates over standard I2C buses ($400\,\text{kHz}$ fast mode).
 | **INT** | INT (Optional) | N/A | Unused / `GPIO 19` | Unused / `D2` | Unused |
 
 > [!WARNING]
-> The MAX30102 sensor operates at **3.3V logic level**. Connecting the MAX30102 `VCC` pin directly to 5V power rails will permanently damage the optical sensor.
+> The MAX30102 sensor operates at **3.3V logic level**. Connecting the MAX30102 `VCC` pin directly to 5V power rails will permanently damage the optical sensor IC.
 
 ---
 
@@ -125,11 +150,9 @@ where $N = \min(\text{rrCount}, 30)$ represents the sample size within the circu
 
 ---
 
-## 🖥️ OLED Display Interface
+## 🖥️ OLED Display Interface Layout
 
 The display uses an Adafruit SSD1306 driver to present telemetry at $2\,\text{Hz}$.
-
-![OLED Dashboard Preview](docs/assets/stress_dashboard_preview.png)
 
 ```
 +-----------------------------------+
@@ -197,9 +220,7 @@ Edge-Based-Heart-Rate-Variability-Monitoring/
 ├── LICENSE                       # MIT License
 └── docs/
     └── assets/
-        ├── banner.png            # Repository hero banner graphic
-        ├── hardware_setup.png    # Hardware wiring schematic render
-        └── stress_dashboard_preview.png # SSD1306 OLED interface mockup
+        └── schematic_diagram.png # Clean electronic circuit schematic diagram
 ```
 
 ---
