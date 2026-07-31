@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Language: C++17](https://img.shields.io/badge/Language-C%2B%2B17-00599C.svg?style=flat&logo=c%2B%2B)](hrv_stress_monitor.ino)
-[![Framework: Arduino / PlatformIO](https://img.shields.io/badge/Framework-Arduino%20%7C%20PlatformIO-00979D.svg?style=flat&logo=arduino)](DEVELOPMENT.md)
+[![Framework: Arduino / PlatformIO](https://img.shields.io/badge/Framework-Arduino%20%7C%20PlatformIO-00979D.svg?style=flat&logo=arduino)](hrv_stress_monitor.ino)
 [![Sensor: MAX30102 PPG](https://img.shields.io/badge/Sensor-MAX30102%20PPG-FF6F00.svg?style=flat)](ARCHITECTURE.md)
 [![Display: SSD1306 OLED](https://img.shields.io/badge/Display-SSD1306%20128x64-339933.svg?style=flat)](ARCHITECTURE.md)
 [![Sampling: 100Hz IIR](https://img.shields.io/badge/Sampling-100Hz%20IIR-red.svg)](ARCHITECTURE.md)
@@ -213,10 +213,6 @@ Edge-Based-Heart-Rate-Variability-Monitoring/
 ├── hrv_stress_monitor.ino       # Core Arduino/C++ firmware application
 ├── README.md                     # Main repository documentation & guide
 ├── ARCHITECTURE.md               # Hardware/Software DSP architectural specification
-├── DEVELOPMENT.md                # Development, build, flashing & debugging guide
-├── CONTRIBUTING.md               # Contribution workflow & hardware testing rules
-├── CHANGELOG.md                  # Release history & version change log
-├── TIMELINE.md                   # Project development roadmap & future phases
 ├── LICENSE                       # MIT License
 └── docs/
     └── assets/
@@ -227,15 +223,11 @@ Edge-Based-Heart-Rate-Variability-Monitoring/
 
 ## 📖 Documentation Index
 
-For detailed technical references, inspect the complete documentation suite:
+For detailed technical references, inspect the architectural specification:
 
 | Document | Description |
 | :--- | :--- |
 | 🏗️ [ARCHITECTURE.md](file:///home/gaminizer/Projects/Edge-Based-Heart-Rate-Variability-Monitoring/ARCHITECTURE.md) | In-depth DSP mathematical derivations, state machine diagrams, and RAM layout. |
-| 🛠️ [DEVELOPMENT.md](file:///home/gaminizer/Projects/Edge-Based-Heart-Rate-Variability-Monitoring/DEVELOPMENT.md) | Environment setup, PlatformIO configuration, troubleshooting, and testing harness. |
-| 🤝 [CONTRIBUTING.md](file:///home/gaminizer/Projects/Edge-Based-Heart-Rate-Variability-Monitoring/CONTRIBUTING.md) | Branching guidelines, conventional commit rules, and hardware verification test protocols. |
-| 📜 [CHANGELOG.md](file:///home/gaminizer/Projects/Edge-Based-Heart-Rate-Variability-Monitoring/CHANGELOG.md) | Release history, bug fixes, and feature evolution log. |
-| 🗺️ [TIMELINE.md](file:///home/gaminizer/Projects/Edge-Based-Heart-Rate-Variability-Monitoring/TIMELINE.md) | Milestone history, feature timeline, and upcoming BLE/Edge AI roadmap. |
 
 ---
 
